@@ -1,6 +1,26 @@
+import 'pdf-parse/worker';
 import { PDFParse } from 'pdf-parse';
+import { createCanvas } from '@napi-rs/canvas';
 import { AppError } from '../utils/AppError.js';
 import { normalizeWhitespace } from '../utils/textUtils.js';
+
+class NodeCanvasFactory {
+  create(width, height) {
+    const canvas = createCanvas(width, height);
+    const context = canvas.getContext('2d');
+    return { canvas, context };
+  }
+  reset(canvasAndContext, width, height) {
+    canvasAndContext.canvas.width = width;
+    canvasAndContext.canvas.height = height;
+  }
+  destroy(canvasAndContext) {
+    canvasAndContext.canvas.width = 0;
+    canvasAndContext.canvas.height = 0;
+    canvasAndContext.canvas = null;
+    canvasAndContext.context = null;
+  }
+}
 
 export const extractPdfText = async (buffer) => {
   if (!buffer?.length) {
@@ -12,7 +32,10 @@ export const extractPdfText = async (buffer) => {
     throw new AppError('The uploaded file is not a valid PDF.', 400);
   }
 
-  const parser = new PDFParse({ data: buffer });
+  const parser = new PDFParse({ 
+    data: buffer,
+    CanvasFactory: new NodeCanvasFactory()
+  });
 
   try {
     const parsed = await parser.getText();
