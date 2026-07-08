@@ -34,7 +34,7 @@ export const extractPdfText = async (buffer) => {
 
   const parser = new PDFParse({ 
     data: buffer,
-    CanvasFactory: new NodeCanvasFactory()
+    CanvasFactory: NodeCanvasFactory
   });
 
   try {
@@ -42,17 +42,25 @@ export const extractPdfText = async (buffer) => {
     const text = normalizeWhitespace(parsed.text);
 
     if (!text) {
-      throw new AppError('No readable text could be extracted from this PDF.', 422);
+      throw new AppError('No readable text could be extracted. If this is a scanned document or image-based PDF, please note that OCR is not currently supported.', 422);
     }
 
     return text;
   } catch (error) {
+    console.error('PDF PARSER ERROR:', error);
+    
     if (error instanceof AppError) {
       throw error;
     }
 
     throw new AppError('PDF text extraction failed. Try a text-based PDF or paste the notes directly.', 422);
   } finally {
-    await parser.destroy();
+    if (parser && typeof parser.destroy === 'function') {
+      try {
+        await parser.destroy();
+      } catch (destroyError) {
+        console.error('Error destroying PDF parser:', destroyError);
+      }
+    }
   }
 };
