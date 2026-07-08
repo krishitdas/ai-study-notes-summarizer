@@ -1,0 +1,27 @@
+.progress {
+  align-items: center;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  color: #166534;
+  display: inline-flex;
+  font-weight: 900;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.8rem 1rem;
+}
+
+.progress svg {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
+}

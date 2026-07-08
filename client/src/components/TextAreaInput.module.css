@@ -1,0 +1,48 @@
+.wrapper {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.wrapper label {
+  font-weight: 800;
+}
+
+.wrapper textarea {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+  font: inherit;
+  min-height: 300px;
+  padding: 1rem;
+  resize: vertical;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+  width: 100%;
+}
+
+.wrapper textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+  outline: 0;
+}
+
+.wrapper textarea:disabled {
+  background: var(--color-surface-strong);
+  cursor: not-allowed;
+}
+
+.counterRow {
+  color: var(--color-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 700;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.overLimit {
+  color: #be123c;
+}
