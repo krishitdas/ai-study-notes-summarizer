@@ -70,12 +70,20 @@ const parseGeminiJson = (rawText) => {
   }
 };
 
-export const generateStudyMaterial = async ({ text, difficulty }) => {
-  if (!env.geminiApiKey) {
-    throw new AppError('Gemini API key is not configured on the server.', 500);
-  }
+let aiClient = null;
 
-  const ai = new GoogleGenAI({ apiKey: env.geminiApiKey });
+const getAiClient = () => {
+  if (!aiClient) {
+    if (!env.geminiApiKey) {
+      throw new AppError('Gemini API key is not configured on the server.', 500);
+    }
+    aiClient = new GoogleGenAI({ apiKey: env.geminiApiKey });
+  }
+  return aiClient;
+};
+
+export const generateStudyMaterial = async ({ text, difficulty }) => {
+  const ai = getAiClient();
   const prompt = buildStudyNotesPrompt({ text, difficulty });
 
   try {
