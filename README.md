@@ -1,167 +1,449 @@
-# AI Study Notes Summarizer
+# 📚 AI Study Notes Summarizer
 
-AI Study Notes Summarizer is a full-stack web app for turning pasted notes or uploaded PDFs into structured study material. It extracts text from PDFs, sends the content to Google's Gemini API, and returns a title, summary, key points, important terms, and multiple-choice quiz questions.
+<p align="center">
 
-## Features
+Modern AI-powered study companion built with **React, Express.js, Google Gemini AI, and Vercel Serverless Functions**.
 
-- Paste study notes with character and word counters.
-- Upload PDF notes with file type, size, and extraction validation.
-- Choose Easy, Medium, or Hard output difficulty.
-- Gemini-powered structured JSON generation.
-- Progress messages instead of a spinner.
-- Results page with copy buttons for every section.
-- Export generated study material as TXT or PDF.
-- Responsive, accessible student-focused interface.
-- Modular Express backend with validation, upload handling, PDF extraction, Gemini service, and centralized errors.
+Upload lecture notes or PDFs and instantly generate structured study material including summaries, key concepts, important terms, and interactive quizzes.
 
-## Architecture
+</p>
 
-The app is split into a Vite React client and an Express API server.
+---
 
-- `client` handles input modes, validation, API calls, result rendering, copy-to-clipboard, and exports.
-- `server` exposes `POST /api/summarize`, validates text or PDF input, extracts PDF text with `pdf-parse`, builds a dedicated prompt, calls Gemini through `@google/genai`, validates the model JSON, and returns the structured result.
+## ✨ Features
 
-## Folder Structure
+- 📄 Upload PDF documents or paste study notes
+- 🤖 AI-generated study guides powered by Google Gemini
+- 📝 Intelligent summaries
+- 📌 High-signal key points
+- 📖 Important terms with definitions
+- 🧠 Interactive multiple-choice quiz generation
+- 🎯 Difficulty selection (Easy / Medium / Hard)
+- 📋 Copy individual sections or the complete study guide
+- 📄 Export generated notes as PDF
+- 📝 Export generated notes as TXT
+- 🌙 Premium dark UI with animated background
+- ⚡ Production-ready Serverless deployment on Vercel
 
-```text
-study-notes-ai/
-  client/
-    src/
-      components/
-      hooks/
-      pages/
-      services/
-      styles/
-      utils/
-  server/
-    config/
-    controllers/
-    middleware/
-    prompts/
-    routes/
-    services/
-    utils/
-  README.md
+---
+
+## 🚀 Live Demo
+
+<details>
+
+<summary>Click to view deployed application</summary>
+
+**Live Website**
+
+https://ai-study-notes-summarizer-one.vercel.app/
+
+</details>
+
+---
+
+# 📷 Screenshots
+
+## 🏠 Landing Page
+
+The landing page provides a modern AI SaaS-inspired interface with a premium dark theme and animated background.
+
+Users can:
+
+- Paste study notes
+- Upload PDF documents
+- Choose AI difficulty level
+- Generate complete study material
+
+The application supports both **raw text input** and **PDF upload**, making it suitable for lecture notes, textbooks, research papers, and documentation.
+
+<p align="center">
+<img src="assets/home-page.png" width="900"/>
+</p>
+
+---
+
+## 📑 AI Generated Study Guide
+
+Once the AI finishes processing the uploaded content, the application automatically generates a structured study guide.
+
+The output contains:
+
+- AI-generated title
+- Concise summary
+- High-signal key points
+- Copy buttons
+- Export as TXT
+- Export as PDF
+
+This layout is designed for quick revision before exams.
+
+<p align="center">
+<img src="assets/results-page.png" width="900"/>
+</p>
+
+---
+
+## 🧠 Important Terms & Interactive Quiz
+
+To improve learning retention, the application automatically generates:
+
+- Important technical terms
+- Definitions for each concept
+- AI-generated multiple-choice quiz
+- Interactive answer selection
+- Instant revision experience
+
+This transforms passive reading into active learning.
+
+<p align="center">
+<img src="assets/quiz-page.png" width="900"/>
+</p>
+
+---
+
+# 🏗️ Project Architecture
+
+```
+                    User
+
+                      │
+
+     Paste Notes / Upload PDF
+
+                      │
+
+                      ▼
+
+             React + Vite Frontend
+
+                      │
+
+                Axios API Request
+
+                      │
+
+                      ▼
+
+      Express.js Server (Serverless)
+
+                      │
+
+        ┌─────────────┴─────────────┐
+
+        │                           │
+
+   PDF Processing             Prompt Builder
+
+        │                           │
+
+        └─────────────┬─────────────┘
+
+                      │
+
+                Google Gemini API
+
+                      │
+
+          Structured JSON Response
+
+                      │
+
+                      ▼
+
+        Interactive Study Guide UI
 ```
 
-## Installation
+---
 
-Install dependencies for the root helper scripts, server, and client:
+# ⚙️ How It Works
 
-```bash
-npm install
-npm run install:all
-```
+### Step 1
 
-You can also install each app separately:
+User uploads a PDF or pastes study notes.
 
-```bash
-npm install --prefix server
-npm install --prefix client
-```
+↓
 
-## Environment Variables
+### Step 2
 
-Create `server/.env`:
+The backend validates the input.
 
-```bash
-GEMINI_API_KEY=
-PORT=5000
-CLIENT_ORIGIN=http://localhost:5173
-```
+↓
 
-Create `client/.env`:
+### Step 3
 
-```bash
-VITE_API_URL=http://localhost:5000/api
-```
+For PDFs:
 
-`CLIENT_ORIGIN` is optional for local development. In production, set it to the deployed Vercel URL.
+- Multer stores the file in memory.
+- pdf-parse extracts readable text.
+- No files are stored permanently.
 
-## Running Locally
+↓
 
-Start both apps from the project root:
+### Step 4
 
-```bash
-npm run dev
-```
+The extracted text is converted into a carefully engineered prompt.
 
-Or run them separately:
+↓
 
-```bash
-npm run dev --prefix server
-npm run dev --prefix client
-```
+### Step 5
 
-The client runs on `http://localhost:5173` and the API runs on `http://localhost:5000`.
+Google Gemini generates structured JSON containing:
 
-## API
+- Title
+- Summary
+- Key Points
+- Important Terms
+- Quiz
 
-### `POST /api/summarize`
+↓
 
-Accepts either JSON:
+### Step 6
 
-```json
-{
-  "text": "Your study notes...",
-  "difficulty": "medium"
-}
-```
+The frontend renders an interactive study guide with export options.
 
-Or `multipart/form-data`:
+---
 
-```text
-file: notes.pdf
-difficulty: medium
-```
+# 🛠️ Tech Stack
 
-Returns:
+## Frontend
 
-```json
-{
-  "title": "",
-  "summary": "",
-  "keyPoints": [],
-  "importantTerms": [
-    {
-      "term": "",
-      "definition": ""
-    }
-  ],
-  "quiz": [
-    {
-      "question": "",
-      "options": ["", "", "", ""],
-      "correctAnswer": ""
-    }
-  ]
-}
-```
+- React 19
+- Vite
+- CSS Modules
+- Framer Motion
+- Axios
+- jsPDF
+
+---
+
+## Backend
+
+- Express.js
+- Node.js
+- Multer
+- pdf-parse
+- @napi-rs/canvas
+
+---
+
+## AI
+
+- Google Gemini API
+- Prompt Engineering
+- JSON Schema Enforcement
+
+---
 
 ## Deployment
 
-### Backend on Render
+- Vercel
+- Vercel Serverless Functions
 
-1. Create a new Web Service from the repository.
-2. Set the root directory to `server`.
-3. Use `npm install` as the build command.
-4. Use `npm start` as the start command.
-5. Add environment variables:
-   - `GEMINI_API_KEY`
-   - `PORT`
-   - `CLIENT_ORIGIN` with your Vercel URL
+---
 
-### Frontend on Vercel
+# 📁 Project Structure
 
-1. Create a new Vercel project from the repository.
-2. Set the root directory to `client`.
-3. Set `VITE_API_URL` to your Render API URL plus `/api`.
-4. Deploy with the default Vite build command.
+```
+AI Study Notes Summarizer
 
-## Future Improvements
+│
 
-- User accounts and saved study sets.
-- Streaming progress from the server.
-- OCR support for scanned PDFs.
-- Flashcard export.
-- Subject-specific prompt presets.
+├── api/
+│   └── index.js
+
+│
+
+├── client/
+│   ├── src/
+│   │
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   ├── styles/
+│   ├── utils/
+│   └── App.jsx
+
+│
+
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── prompts/
+│   ├── routes/
+│   ├── services/
+│   └── utils/
+
+│
+
+├── assets/
+│
+
+├── vercel.json
+
+└── README.md
+```
+
+---
+
+# 🧩 Core Technologies Used
+
+| Technology | Purpose |
+|------------|----------|
+| React | Frontend UI |
+| Vite | Fast development & production build |
+| Express.js | Backend REST API |
+| Google Gemini API | AI study guide generation |
+| Multer | In-memory PDF upload |
+| pdf-parse | PDF text extraction |
+| @napi-rs/canvas | Canvas implementation for PDF parsing on Vercel |
+| Axios | Frontend ↔ Backend communication |
+| Framer Motion | UI animations |
+| jsPDF | PDF export |
+| CSS Modules | Scoped component styling |
+| Vercel | Production deployment |
+
+---
+
+# 🧠 AI Prompt Engineering
+
+The application doesn't simply ask the AI to summarize text.
+
+Instead, it builds a structured prompt that instructs Gemini to generate:
+
+- Study title
+- Summary
+- Key concepts
+- Important terminology
+- Definitions
+- Multiple-choice quiz
+
+The backend also enforces a **strict JSON Schema**, ensuring predictable AI responses and preventing malformed outputs.
+
+---
+
+# 📄 PDF Processing Pipeline
+
+```
+PDF Upload
+
+      │
+
+      ▼
+
+Multer (Memory Storage)
+
+      │
+
+      ▼
+
+Magic Byte Validation
+
+      │
+
+      ▼
+
+pdf-parse
+
+      │
+
+      ▼
+
+Extracted Text
+
+      │
+
+      ▼
+
+Gemini AI
+```
+
+No uploaded files are permanently stored.
+
+---
+
+# 🎨 UI Highlights
+
+- Premium dark theme
+- Modern AI SaaS inspired design
+- Animated SVG background
+- Responsive layout
+- Glassmorphism inspired cards
+- Smooth Framer Motion animations
+- Interactive quiz cards
+- Clean typography
+- Optimized spacing and accessibility
+
+---
+
+# 🔒 Security
+
+- Gemini API key stored securely as environment variable
+- No API keys exposed to frontend
+- PDF signature validation
+- In-memory file handling
+- Structured error handling
+- JSON schema validation
+
+---
+
+# 🚀 Deployment
+
+The application is deployed on **Vercel** using:
+
+- React static frontend
+- Express Serverless backend
+- Vercel rewrites
+- Environment Variables
+- Serverless Functions
+
+---
+
+# 💡 Future Improvements
+
+- User authentication
+- Saved study history
+- OCR for scanned PDFs
+- Streaming AI responses
+- Flashcards
+- Spaced repetition
+- Notes history
+- Multi-language support
+- Markdown export
+- AI chat based on uploaded notes
+
+---
+
+# 📚 Learning Outcomes
+
+This project demonstrates:
+
+- Full Stack Development
+- React Architecture
+- Express.js Backend
+- REST API Design
+- Prompt Engineering
+- Google Gemini Integration
+- Serverless Deployment
+- PDF Processing
+- Modern UI Design
+- Framer Motion Animations
+- Environment Variable Management
+- Production Deployment
+- Error Handling
+- JSON Schema Validation
+
+---
+
+# 👨‍💻 Author
+
+**Krishit Das**
+
+Computer Science Engineer
+
+GitHub:
+https://github.com/krishitdas
+
+---
+
+⭐ If you found this project useful, consider giving it a star.
