@@ -10,8 +10,8 @@
 .dropZone {
   align-items: center;
   background:
-    linear-gradient(135deg, rgba(236, 254, 255, 0.9), rgba(239, 246, 255, 0.95)),
-    #ffffff;
+    linear-gradient(135deg, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.8)),
+    var(--color-input);
   border: 1px dashed #60a5fa;
   border-radius: 8px;
   color: var(--color-text);
@@ -54,9 +54,9 @@
 
 .fileMeta {
   align-items: center;
-  background: #ffffff;
+  background: var(--color-input);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 12px;
   display: grid;
   gap: 0.75rem;
   grid-template-columns: auto 1fr auto;

@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
-import { FiBookOpen, FiFileText, FiRefreshCcw, FiSend } from 'react-icons/fi';
+import { useMemo, useState, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { FiBookOpen, FiFileText, FiRefreshCcw, FiSend, FiArrowDown } from 'react-icons/fi';
 import InputModeTabs from '../components/InputModeTabs.jsx';
 import TextAreaInput from '../components/TextAreaInput.jsx';
 import PdfUpload from '../components/PdfUpload.jsx';
 import DifficultySelector from '../components/DifficultySelector.jsx';
 import LoadingProgress from '../components/LoadingProgress.jsx';
+import BackgroundPaths from '../components/BackgroundPaths.jsx';
 import styles from './HomePage.module.css';
 import {
   MAX_PDF_SIZE_BYTES,
@@ -22,6 +24,8 @@ function HomePage({ onSubmit, isLoading, progressMessage, error, onClearError })
   const [file, setFile] = useState(null);
   const [difficulty, setDifficulty] = useState(initialDifficulty);
   const [localError, setLocalError] = useState('');
+  
+  const workspaceRef = useRef(null);
 
   const characterCount = text.length;
   const wordCount = useMemo(() => countWords(text), [text]);
@@ -95,25 +99,38 @@ function HomePage({ onSubmit, isLoading, progressMessage, error, onClearError })
     });
   };
 
+  const scrollToWorkspace = () => {
+    workspaceRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const displayedError = localError || error;
 
   return (
     <main className={styles.page}>
       <section className={styles.hero} aria-labelledby="page-title">
-        <div className={styles.heroContent}>
+        <BackgroundPaths />
+        <motion.div 
+          className={styles.heroContent}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
           <div className={styles.badge}>
             <FiBookOpen aria-hidden="true" />
             AI study companion
           </div>
           <h1 id="page-title">AI Study Notes Summarizer</h1>
           <p>
-            Turn pasted notes or PDF handouts into a focused study guide with a concise summary,
-            key points, important terms, and a practice quiz.
+            Upload lecture notes or PDFs and instantly generate concise summaries, key concepts, important terms, and AI-powered quizzes.
           </p>
-        </div>
+          <button type="button" className={styles.primaryButton} style={{ marginTop: '2rem' }} onClick={scrollToWorkspace}>
+            Get Started
+            <FiArrowDown aria-hidden="true" />
+          </button>
+        </motion.div>
       </section>
 
-      <section className={styles.workspace} aria-label="Create study material">
+      <section ref={workspaceRef} className={styles.workspace} aria-label="Create study material">
         <form className={styles.formPanel} onSubmit={handleSubmit}>
           <div className={styles.panelHeader}>
             <div>
